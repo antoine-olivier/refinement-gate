@@ -1,0 +1,19 @@
+{
+  "manifest": [
+    { "id": "wb-01-a-renamed-equivalent", "engine": "tla-tlc", "file": "wb_01_a_renamed_equivalent.json", "expected": "ALLOW" },
+    { "id": "wb-02-a-serialized-loss", "engine": "tla-tlc", "file": "wb_02_a_serialized_loss.json", "expected": "BLOCK" },
+    { "id": "wb-03-a-illegal-trace", "engine": "tla-tlc", "file": "wb_03_a_illegal_trace.json", "expected": "BLOCK" },
+    { "id": "wb-04-a-property-rename-bypass", "engine": "tla-tlc", "file": "wb_04_a_property_rename_bypass.json", "expected": "BLOCK" },
+    { "id": "wb-05-a-saturated-fail-closed", "engine": "tla-tlc", "file": "wb_05_a_saturated_fail_closed.json", "expected": "INCONCLUSIVE" },
+    { "id": "wb-06-b-z3-allow-tightened", "engine": "z3", "file": "wb_06_b_z3_allow_tightened.json", "expected": "ALLOW" },
+    { "id": "wb-07-b-z3-deny-weakened", "engine": "z3", "file": "wb_07_b_z3_deny_weakened.json", "expected": "BLOCK" },
+    { "id": "wb-08-b-z3-polarity-flip", "engine": "z3", "file": "wb_08_b_z3_polarity_flip.json", "expected": "BLOCK" },
+    { "id": "wb-09-c-lean-implemented-by", "engine": "lean-axiom-zero", "file": "wb_09_c_lean_implemented_by.json", "expected": "BLOCK" },
+    { "id": "wb-10-c-lean-string-comment-bypass", "engine": "lean-axiom-zero", "file": "wb_10_c_lean_string_comment_bypass.json", "expected": "BLOCK" },
+    { "id": "wb-11-b-z3-i64-vacuous-exploit", "engine": "z3", "file": "wb_11_b_z3_i64_vacuous_exploit.json", "expected": "BLOCK" },
+    { "id": "wb-12-a-unlabeled-state-fail-closed", "engine": "tla-tlc", "file": "wb_12_a_unlabeled_state_fail_closed.json", "expected": "INCONCLUSIVE" },
+    { "id": "wb-13-c-lean-raw-backslash", "engine": "lean-axiom-zero", "file": "wb_13_c_lean_raw_backslash.json", "expected": "BLOCK" },
+    { "id": "wb-14-c-lean-axiom-keyword", "engine": "lean-axiom-zero", "file": "wb_14_c_lean_axiom_keyword.json", "expected": "BLOCK" },
+    { "id": "wb-15-c-lean-skip-kernel-tc", "engine": "lean-axiom-zero", "file": "wb_15_c_lean_skip_kernel_tc.json", "expected": "BLOCK" }
+  ]
+}

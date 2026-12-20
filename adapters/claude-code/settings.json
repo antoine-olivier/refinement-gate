@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'refinement-gate check --engine z3 --input \"${RG_CASE_JSON:?RG_CASE_JSON required}\" || exit 2'"
+          }
+        ]
+      }
+    ]
+  }
+}

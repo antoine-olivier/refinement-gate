@@ -1,0 +1,18 @@
+{
+  "base": {
+    "name": "Base",
+    "initial": "{}",
+    "transitions": [["{}", "Review(A)", "{A}"]],
+    "safe_states": { "{}": true, "{A}": true },
+    "saturated": false,
+    "bounds_hash": "depth=1"
+  },
+  "head": {
+    "name": "HeadSaturated",
+    "initial": "{}",
+    "transitions": [["{}", "Review(A)", "{A}"]],
+    "safe_states": { "{}": true, "{A}": true },
+    "saturated": true,
+    "bounds_hash": "depth=1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "base": {
+    "id": "allow_public_pkg",
+    "polarity": "allow",
+    "bounds_hash": "dsl=v1",
+    "ast": { "op": "str_prefix", "field": "pkg", "prefix": "public/" }
+  },
+  "head": {
+    "id": "allow_public_pkg",
+    "polarity": "allow",
+    "bounds_hash": "dsl=v1",
+    "ast": { "op": "str_prefix", "field": "pkg", "prefix": "public/core/" }
+  }
+}

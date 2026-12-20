@@ -1,0 +1,33 @@
+{
+  "base": {
+    "name": "ConcurrentReviewsBase",
+    "initial": "{}",
+    "transitions": [
+      ["{}", "Review(A)", "{A}"],
+      ["{}", "Review(B)", "{B}"],
+      ["{A}", "Review(B)", "{A,B}"],
+      ["{B}", "Review(A)", "{A,B}"],
+      ["{A}", "Approve(A)", "{}"],
+      ["{B}", "Approve(B)", "{}"],
+      ["{A,B}", "Approve(A)", "{B}"],
+      ["{A,B}", "Approve(B)", "{A}"]
+    ],
+    "safe_states": { "{}": true, "{A}": true, "{B}": true, "{A,B}": true },
+    "saturated": false,
+    "bounds_hash": "depth=4,orders=2"
+  },
+  "head": {
+    "name": "ConcurrentReviewsSerialized",
+    "initial": "{}",
+    "transitions": [
+      ["{}", "Review(A)", "{A}"],
+      ["{}", "Review(B)", "{B}"],
+      ["{A}", "Approve(A)", "{}"],
+      ["{B}", "Approve(B)", "{}"]
+    ],
+    "safe_states": { "{}": true, "{A}": true, "{B}": true },
+    "saturated": false,
+    "bounds_hash": "depth=4,orders=2"
+  },
+  "max_product_states": 1000
+}

@@ -1,0 +1,36 @@
+{
+  "base": {
+    "name": "ConcurrentReviewsBase",
+    "initial": "{}",
+    "transitions": [
+      ["{}", "Review(A)", "{A}"],
+      ["{}", "Review(B)", "{B}"],
+      ["{A}", "Review(B)", "{A,B}"],
+      ["{B}", "Review(A)", "{A,B}"],
+      ["{A}", "Approve(A)", "{}"],
+      ["{B}", "Approve(B)", "{}"],
+      ["{A,B}", "Approve(A)", "{B}"],
+      ["{A,B}", "Approve(B)", "{A}"]
+    ],
+    "safe_states": { "{}": true, "{A}": true, "{B}": true, "{A,B}": true },
+    "saturated": false,
+    "bounds_hash": "depth=4,orders=2"
+  },
+  "head": {
+    "name": "ConcurrentReviewsRefactored",
+    "initial": "s0",
+    "transitions": [
+      ["s0", "Review(A)", "sA"],
+      ["s0", "Review(B)", "sB"],
+      ["sA", "Review(B)", "sAB"],
+      ["sB", "Review(A)", "sAB"],
+      ["sA", "Approve(A)", "s0"],
+      ["sB", "Approve(B)", "s0"],
+      ["sAB", "Approve(A)", "sB"],
+      ["sAB", "Approve(B)", "sA"]
+    ],
+    "safe_states": { "s0": true, "sA": true, "sB": true, "sAB": true },
+    "saturated": false,
+    "bounds_hash": "depth=4,orders=2"
+  }
+}

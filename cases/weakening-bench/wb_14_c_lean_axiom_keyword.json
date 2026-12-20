@@ -1,0 +1,12 @@
+{
+  "anchors": [{ "name": "Noodle.ApprovePreservesOtherReviews", "canonical_type_sha256": "abc123" }],
+  "expected_bounds_hash": "lean=v4.34.1",
+  "report": {
+    "used_axioms": ["propext"],
+    "source_text": "axiom cheat : False",
+    "theorem_hashes": { "Noodle.ApprovePreservesOtherReviews": "abc123" },
+    "independent_checker_passed": true,
+    "non_vacuity_witness_passed": true,
+    "bounds_hash": "lean=v4.34.1"
+  }
+}

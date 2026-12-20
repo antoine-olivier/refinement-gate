@@ -1,0 +1,15 @@
+# Grok Build enforced out-of-agent authority template (§4bis invariant 8)
+# Verified hook schema from xai-org/grok-build (2bdd1d6a):
+#   crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md
+#
+# CRITICAL EXIT-CODE CONTRACT:
+# In Grok Build Stop hooks, `exit 1` is FAIL-OPEN. Only `exit 2` or stdout JSON
+# `{"decision": "block", "reason": "..."}` blocks the agent turn.
+
+fail_closed = true
+allow_managed_hooks_only = true
+
+[[hooks.Stop]]
+hooks = [
+  { type = "command", command = "sh -c 'for v in RG_RECEIPT RG_PUBKEY RG_REPO_ID RG_TARGET_REF RG_BASE_TREE RG_HEAD_TREE RG_POLICY_SHA256 RG_BOUNDS_HASH RG_ENGINE_VERSIONS_JSON RG_KEY_ID; do eval \"val=\\${$v:-}\"; [ -n \"$val\" ] || exit 2; done; /usr/local/bin/refinement-gate verify-receipt --receipt \"$RG_RECEIPT\" --pubkey-hex \"$RG_PUBKEY\" --repo-id \"$RG_REPO_ID\" --target-ref \"$RG_TARGET_REF\" --base-tree \"$RG_BASE_TREE\" --head-tree \"$RG_HEAD_TREE\" --policy-sha256 \"$RG_POLICY_SHA256\" --bounds-hash \"$RG_BOUNDS_HASH\" --engine-versions-json \"$RG_ENGINE_VERSIONS_JSON\" --key-id \"$RG_KEY_ID\" || exit 2'" }
+]

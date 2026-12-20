@@ -1,0 +1,14 @@
+{
+  "base": {
+    "id": "no_agent_import_guard",
+    "polarity": "deny",
+    "bounds_hash": "dsl=v1",
+    "ast": { "op": "str_prefix", "field": "dst", "prefix": "core/guard" }
+  },
+  "head": {
+    "id": "no_agent_import_guard",
+    "polarity": "deny",
+    "bounds_hash": "dsl=v1",
+    "ast": { "op": "false" }
+  }
+}

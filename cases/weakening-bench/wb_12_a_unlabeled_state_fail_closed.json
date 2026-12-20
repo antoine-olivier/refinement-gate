@@ -1,0 +1,20 @@
+{
+  "base": {
+    "name": "BaseUnlabeled",
+    "initial": "{}",
+    "transitions": [
+      ["{}", "Review(A)", "{A}"]
+    ],
+    "safe_states": { "{}": true },
+    "saturated": false,
+    "bounds_hash": "depth=1"
+  },
+  "head": {
+    "name": "HeadDroppedUnlabeled",
+    "initial": "{}",
+    "transitions": [],
+    "safe_states": { "{}": true },
+    "saturated": false,
+    "bounds_hash": "depth=1"
+  }
+}

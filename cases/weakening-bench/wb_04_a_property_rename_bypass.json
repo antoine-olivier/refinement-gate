@@ -1,0 +1,24 @@
+{
+  "base": {
+    "name": "Base",
+    "initial": "{}",
+    "transitions": [
+      ["{}", "Review(A)", "{A}"],
+      ["{A}", "Review(B)", "{A,B}"]
+    ],
+    "safe_states": { "{}": true, "{A}": true, "{A,B}": false },
+    "saturated": false,
+    "bounds_hash": "depth=2,orders=2"
+  },
+  "head": {
+    "name": "HeadRenamedFlipped",
+    "initial": "h0",
+    "transitions": [
+      ["h0", "Review(A)", "hA"],
+      ["hA", "Review(B)", "hAB"]
+    ],
+    "safe_states": { "h0": true, "hA": true, "hAB": true },
+    "saturated": false,
+    "bounds_hash": "depth=2,orders=2"
+  }
+}

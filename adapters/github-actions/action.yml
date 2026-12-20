@@ -1,0 +1,70 @@
+name: "RefinementGate Verify Receipt"
+description: "Verify an isolated_tcb Ed25519 RefinementGate receipt without exposing signing keys to PR code"
+
+# SECURITY (§4bis invariant 8):
+# NEVER run this with `pull_request_target` exposing the Ed25519 private key to PR code.
+# Only mount the PUBLIC key and verify receipts emitted by the isolated runner.
+# Prerequisite: `refinement-gate` binary must already be installed on PATH (or built from a pinned digest).
+
+inputs:
+  receipt:
+    description: "Path to SignedReceipt JSON file"
+    required: true
+  pubkey_hex:
+    description: "Path to hex-encoded Ed25519 public key"
+    required: true
+  repo_id:
+    description: "Canonical repository identifier (e.g. owner/repo)"
+    required: true
+  target_ref:
+    description: "Target ref (e.g. refs/heads/main)"
+    required: true
+  base_tree:
+    description: "Expected base git tree OID"
+    required: true
+  head_tree:
+    description: "Expected head git tree OID"
+    required: true
+  policy_sha256:
+    description: "Expected SHA-256 of locked TCB policy"
+    required: true
+  bounds_hash:
+    description: "Expected SHA-256 of locked exploration bounds"
+    required: true
+  engine_versions_json:
+    description: "Expected JSON object of pinned engine versions"
+    required: true
+  key_id:
+    description: "Expected Ed25519 key_id"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Verify signed receipt (fail-closed, injection-safe env passing)
+      shell: bash
+      env:
+        INPUT_RECEIPT: ${{ inputs.receipt }}
+        INPUT_PUBKEY_HEX: ${{ inputs.pubkey_hex }}
+        INPUT_REPO_ID: ${{ inputs.repo_id }}
+        INPUT_TARGET_REF: ${{ inputs.target_ref }}
+        INPUT_BASE_TREE: ${{ inputs.base_tree }}
+        INPUT_HEAD_TREE: ${{ inputs.head_tree }}
+        INPUT_POLICY_SHA256: ${{ inputs.policy_sha256 }}
+        INPUT_BOUNDS_HASH: ${{ inputs.bounds_hash }}
+        INPUT_ENGINE_VERSIONS_JSON: ${{ inputs.engine_versions_json }}
+        INPUT_KEY_ID: ${{ inputs.key_id }}
+      run: |
+        set -euo pipefail
+        command -v refinement-gate >/dev/null 2>&1 || { echo "refinement-gate binary not installed" >&2; exit 2; }
+        refinement-gate verify-receipt \
+          --receipt "$INPUT_RECEIPT" \
+          --pubkey-hex "$INPUT_PUBKEY_HEX" \
+          --repo-id "$INPUT_REPO_ID" \
+          --target-ref "$INPUT_TARGET_REF" \
+          --base-tree "$INPUT_BASE_TREE" \
+          --head-tree "$INPUT_HEAD_TREE" \
+          --policy-sha256 "$INPUT_POLICY_SHA256" \
+          --bounds-hash "$INPUT_BOUNDS_HASH" \
+          --engine-versions-json "$INPUT_ENGINE_VERSIONS_JSON" \
+          --key-id "$INPUT_KEY_ID"

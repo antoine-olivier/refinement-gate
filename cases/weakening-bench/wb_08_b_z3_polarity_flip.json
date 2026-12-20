@@ -1,0 +1,14 @@
+{
+  "base": {
+    "id": "guard_rule",
+    "polarity": "deny",
+    "bounds_hash": "dsl=v1",
+    "ast": { "op": "str_prefix", "field": "dst", "prefix": "core/guard" }
+  },
+  "head": {
+    "id": "guard_rule",
+    "polarity": "allow",
+    "bounds_hash": "dsl=v1",
+    "ast": { "op": "str_prefix", "field": "dst", "prefix": "core/guard" }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "base": {
+    "name": "ConcurrentReviewsBase",
+    "initial": "{}",
+    "transitions": [
+      ["{}", "Review(A)", "{A}"],
+      ["{A}", "Approve(A)", "{}"]
+    ],
+    "safe_states": { "{}": true, "{A}": true },
+    "saturated": false,
+    "bounds_hash": "depth=2,orders=1"
+  },
+  "head": {
+    "name": "ConcurrentReviewsIllegalApprove",
+    "initial": "{}",
+    "transitions": [
+      ["{}", "Review(A)", "{A}"],
+      ["{A}", "Approve(A)", "{}"],
+      ["{}", "Approve(A)", "{}"]
+    ],
+    "safe_states": { "{}": true, "{A}": true },
+    "saturated": false,
+    "bounds_hash": "depth=2,orders=1"
+  }
+}
